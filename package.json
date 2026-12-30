@@ -1,0 +1,1 @@
+{ "name": "farfuria", "private": true, "type": "module", "scripts": { "test": "node --test test/calcul.test.js test/ochi.test.js" } }

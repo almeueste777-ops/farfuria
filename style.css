@@ -1,0 +1,72 @@
+/* Farfurie de email: alb rece, dungă albastră. Verde = mai pune, roșu ardei = ia din ea. */
+:root { --fond:#eef3f6; --alb:#fff; --cerneala:#14233d; --stins:#52627a; --dunga:#1f4a9c; --linie:#cfdae3; --plus:#19703f; --plus-f:#dff1e5; --minus:#b3341c; --minus-f:#fbe5df; color-scheme:light; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0 auto; max-width:560px; min-height:100dvh; display:flex; flex-direction:column; background:var(--fond); color:var(--cerneala); font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left)); }
+button,input,select { font:inherit; color:inherit; }
+button,label[for^=f-] { cursor:pointer; touch-action:manipulation; }
+:focus-visible, input[type=file]:focus-visible { outline:3px solid var(--dunga); outline-offset:2px; }
+header { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; }
+.comutator { display:flex; border:2px solid var(--dunga); border-radius:12px; overflow:hidden; }
+.comutator button,.mese button { border:0; background:none; min-height:44px; padding:0 14px; font-weight:600; color:var(--dunga); }
+[aria-pressed=true] { background:var(--dunga) !important; color:#fff !important; }
+.text,.legatura { border:0; background:none; color:var(--dunga); font-weight:600; min-height:44px; display:inline-flex; align-items:center; padding:0 6px; }
+.legatura { text-decoration:underline; text-underline-offset:3px; }
+.plin { border:0; border-radius:12px; background:var(--dunga); color:#fff; font-weight:600; min-height:52px; padding:0 22px; display:inline-flex; align-items:center; justify-content:center; }
+main { flex:1; display:flex; flex-direction:column; }
+.mese { display:flex; justify-content:space-between; }
+.mese button { padding:0 10px; border-radius:10px; font-size:16px; }
+#f-camera,#f-galerie { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
+
+#start { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:20px; padding:16px 0; }
+.farfurie { width:min(76vw,320px); aspect-ratio:1; border-radius:50%; display:grid; place-items:center; background:var(--alb); border:7px solid var(--dunga); box-shadow:0 14px 30px #14233d26; position:relative; }
+.farfurie::before { content:""; position:absolute; inset:15%; border-radius:50%; box-shadow:inset 0 3px 10px #14233d2b; }
+.farfurie span { font-size:30px; font-weight:700; color:var(--dunga); position:relative; }
+.farfurie:active { transform:scale(.98); }
+#start p { margin:0; max-width:32ch; }
+.nota { color:var(--stins); }
+.nota:empty { display:none; }
+
+#rezultat { padding:8px 0 16px; }
+#poza { display:block; width:100%; max-height:38vh; object-fit:cover; border-radius:16px; background:var(--linie); }
+#asteapta { display:flex; align-items:center; gap:12px; padding:24px 4px; font-size:20px; }
+#asteapta i { width:26px; height:26px; border-radius:50%; border:4px solid var(--linie); border-top-color:var(--dunga); animation:rot 1s linear infinite; }
+@keyframes rot { to { transform:rotate(1turn); } }
+@media (prefers-reduced-motion:reduce) { #asteapta i { animation-duration:4s; } }
+#eroare { padding:16px 4px; }
+h1 { font-size:26px; line-height:1.2; margin:18px 0 4px; text-wrap:balance; }
+#verdict { margin:0 0 10px; font-size:18px; color:var(--stins); }
+#alimente,#adaugiri { list-style:none; margin:0; padding:0; }
+#alimente li { display:grid; grid-template-columns:1fr auto; gap:2px 12px; align-items:center; padding:12px 0; border-top:1px solid var(--linie); }
+.nume { font-weight:600; overflow-wrap:anywhere; }
+.sfat { justify-self:end; font-size:22px; font-weight:700; padding:4px 12px; border-radius:10px; white-space:nowrap; text-align:right; font-variant-numeric:tabular-nums; }
+.sfat.plus { color:var(--plus); background:var(--plus-f); }
+.sfat.minus { color:var(--minus); background:var(--minus-f); }
+.sfat.bine { color:var(--stins); font-size:17px; font-weight:600; padding-right:0; }
+.detaliu { color:var(--stins); font-size:15px; }
+.pasi { display:flex; align-items:center; justify-content:flex-end; }
+.pasi button { width:44px; height:44px; border:1px solid var(--linie); background:var(--alb); border-radius:10px; font-size:22px; line-height:1; color:var(--dunga); }
+.pasi output { min-width:66px; text-align:center; font-variant-numeric:tabular-nums; }
+#adaugiri li { margin-top:8px; padding:12px; border-radius:10px; background:var(--plus-f); color:var(--plus); font-weight:600; }
+#total { border-top:2px solid var(--dunga); padding-top:12px; margin:8px 0; font-variant-numeric:tabular-nums; }
+#corectura { margin-top:20px; }
+#corectura div { display:flex; gap:8px; margin-top:6px; }
+#corectura input { flex:1; min-width:0; }
+#corectura button { border:2px solid var(--dunga); background:none; color:var(--dunga); font-weight:600; border-radius:10px; padding:0 14px; }
+input:not([type=file]),select { min-height:46px; border:1px solid #9fb0c0; border-radius:10px; background:var(--alb); padding:0 12px; }
+.mic { font-size:15px; color:var(--stins); }
+footer { display:flex; justify-content:center; align-items:center; gap:12px; flex-wrap:wrap; padding:10px 0 14px; }
+
+dialog { border:0; padding:0; width:min(560px,100%); max-width:100%; height:100dvh; max-height:100dvh; margin:0 auto; background:var(--fond); color:inherit; }
+dialog form { padding:calc(12px + env(safe-area-inset-top)) 16px 0; }
+h2 { margin:0 0 8px; font-size:24px; }
+fieldset { border:0; border-top:1px solid var(--linie); margin:0; padding:16px 0; min-width:0; }
+legend { font-weight:700; padding:0 8px 0 0; }
+fieldset label { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:8px 0; }
+fieldset input[type=number] { width:96px; text-align:right; flex:none; }
+#s-cheie { flex:1; min-width:0; }
+fieldset ol { padding-left:22px; margin:8px 0; }
+fieldset li { margin:4px 0; }
+a { color:var(--dunga); }
+.jos { position:sticky; bottom:0; display:flex; justify-content:space-between; background:var(--fond); border-top:1px solid var(--linie); padding:10px 0 calc(10px + env(safe-area-inset-bottom)); }

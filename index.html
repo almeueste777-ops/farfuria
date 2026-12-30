@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com; img-src 'self' data: blob:; base-uri 'none'; object-src 'none'">
+<title>Farfuria</title>
+<meta name="description" content="Faci poza farfuriei și afli cât mai adaugi sau cât scazi.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Farfuria">
+<meta name="theme-color" content="#eef3f6">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="comutator" role="group" aria-label="Pentru cine e farfuria">
+    <button type="button" data-mod="centru">Centru</button>
+    <button type="button" data-mod="mine">Pentru mine</button>
+  </div>
+  <button type="button" id="b-setari" class="text">Setări</button>
+</header>
+<main>
+  <div id="bara-masa" class="mese" role="group" aria-label="Masa" hidden></div>
+
+  <section id="start">
+    <label class="farfurie" for="f-camera"><span>Fă poza</span></label>
+    <p id="indemn">Ține telefonul puțin aplecat, cu toată farfuria în poză.</p>
+    <p id="cere-setari" class="nota" hidden><span></span> <button type="button" class="legatura">Deschide Setări</button></p>
+  </section>
+
+  <section id="rezultat" hidden>
+    <img id="poza" alt="Farfuria fotografiată">
+    <div id="asteapta" role="status" hidden><i></i><span>Mă uit în farfurie…</span></div>
+    <div id="eroare" role="alert" hidden><p></p><button type="button" class="plin" id="b-iar">Încearcă din nou</button></div>
+    <div id="raspuns" hidden>
+      <h1 id="fel"></h1>
+      <p id="verdict" aria-live="polite"></p>
+      <ul id="alimente"></ul>
+      <ul id="adaugiri"></ul>
+      <p id="mesaj" class="nota"></p>
+      <p id="total"></p>
+      <p id="observatii" class="nota"></p>
+      <form id="corectura">
+        <label for="c-text">Nu e mâncarea asta? Scrie ce e:</label>
+        <div><input id="c-text" maxlength="200" autocomplete="off" placeholder="ex. ostropel de pui"><button>Recalculează</button></div>
+      </form>
+      <p class="mic">Gramele sunt apreciate din poză și pot greși cam cu un sfert, mai mult la ciorbe și la mâncarea îngrămădită. Dacă știi gramajul, îndreaptă-l cu − și +.</p>
+    </div>
+  </section>
+  <input type="file" id="f-camera" accept="image/*" capture="environment">
+  <input type="file" id="f-galerie" accept="image/*">
+</main>
+<footer>
+  <label for="f-camera" class="plin" id="alta" hidden>Altă farfurie</label>
+  <label for="f-galerie" class="text">Alege o poză din telefon</label>
+</footer>
+
+<dialog id="setari" aria-labelledby="t-setari">
+  <form method="dialog">
+    <h2 id="t-setari">Setări</h2>
+    <fieldset>
+      <legend>Cheia Google (gratuită)</legend>
+      <ol>
+        <li>Deschide <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">pagina cu chei de la Google</a> și intră cu contul tău.</li>
+        <li>Apasă „Create API key”, apoi butonul de copiere de lângă cheie.</li>
+        <li>Întoarce-te aici, ține apăsat în căsuța de mai jos și alege „Lipește”.</li>
+      </ol>
+      <label>Cheia <input id="s-cheie" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <p class="mic">Cheia rămâne doar pe telefonul acesta. Poza pleacă la Google ca să fie citită; pe varianta gratuită, Google o poate folosi la îmbunătățirea modelelor, deci fă poza doar la farfurie, fără oameni.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Farfuria</legend>
+      <label>Diametrul farfuriei întinse, în cm <input id="s-diametru" type="number" inputmode="decimal" min="10" max="40" step="0.5"></label>
+      <p class="mic">Măsoar-o o dată, din margine în margine. De aici își ia aplicația scara.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Pentru mine</legend>
+      <label>Sunt <select id="s-sex"><option value="">alege</option><option value="f">femeie</option><option value="m">bărbat</option></select></label>
+      <label>Vârsta, în ani <input id="s-ani" type="number" inputmode="numeric" min="18" max="110"></label>
+      <label>Înălțimea, în cm <input id="s-cm" type="number" inputmode="numeric" min="120" max="230"></label>
+      <label>Greutatea, în kg <input id="s-kg" type="number" inputmode="decimal" min="30" max="300" step="0.1"></label>
+      <label>Mișcarea <select id="s-miscare"><option value="mica">puțină</option><option value="medie">stau mult în picioare</option><option value="mare">muncă fizică</option></select></label>
+      <label>Vreau <select id="s-scop"><option value="mentinere">să mă mențin</option><option value="slabit">să slăbesc</option><option value="ingrasat">să mă îngraș</option></select></label>
+      <p class="mic" id="s-necesar"></p>
+      <p class="mic">Este o socoteală generală. Cu diabet, boală de rinichi, sarcină sau alt regim, contează ce spune medicul.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Porțiile de la centru, în grame gătite</legend>
+      <div id="s-tinte"></div>
+      <button type="button" class="legatura" id="s-initiale">Pune la loc porțiile de la început</button>
+    </fieldset>
+    <div class="jos"><button type="button" id="s-renunta" class="text">Renunță</button><button value="ok" class="plin">Salvează</button></div>
+  </form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
