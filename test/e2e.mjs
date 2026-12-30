@@ -6,7 +6,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { extname, resolve } from 'node:path';
 const dosar = process.argv[3] || 'probe/ecrane'; mkdirSync(dosar, { recursive: true });
 const TIP = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
-const srv = createServer((q, r) => { const p = new URL(q.url, 'http://x').pathname; try { const b = readFileSync('.' + (p === '/' ? '/index.html' : p)); r.writeHead(200, { 'Content-Type': TIP[extname(p === '/' ? '.html' : p)] || 'text/html' }); r.end(b); } catch { r.writeHead(404); r.end(); } }).listen(0, '127.0.0.1');
+const srv = createServer((q, r) => { const p = new URL(q.url, 'http://x').pathname; try { const b = readFileSync('./public' + (p === '/' ? '/index.html' : p)); r.writeHead(200, { 'Content-Type': TIP[extname(p === '/' ? '.html' : p)] || 'text/html' }); r.end(b); } catch { r.writeHead(404); r.end(); } }).listen(0, '127.0.0.1');
 await new Promise((r) => srv.once('listening', r));
 const url = process.argv[2]?.startsWith('http') ? process.argv[2] : `http://127.0.0.1:${srv.address().port}/`;
 const port = 9400 + Math.floor(Math.random() * 500), somn = (t) => new Promise((r) => setTimeout(r, t));

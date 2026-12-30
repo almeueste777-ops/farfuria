@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MODELE, priveste, prompt } from '../ochi.js';
+import { MODELE, priveste, prompt } from '../public/ochi.js';
 const bun = { candidates: [{ content: { parts: [{ text: JSON.stringify({ e_mancare: true, fel: 'Piure', observatii: '', alimente: [{ nume: 'piure', categorie: 'cartofi', grame: 200, min: 150, max: 250, kcal100: 100, proteine100: 2, glucide100: 15, lipide100: 3.5 }] }) }] } }] };
 const cu = (raspunsuri) => { const cerute = []; globalThis.fetch = async (u) => { cerute.push(u); const r = raspunsuri.shift(); if (r instanceof Error) throw r; return new Response(JSON.stringify(r.b ?? {}), { status: r.s }); }; return cerute; };
 

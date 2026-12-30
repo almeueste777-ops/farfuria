@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CATEGORII, curata, masaDupaOra, necesarZi, sfatCentru, sfatPersonal, tintaMesei, totaluri } from '../calcul.js';
+import { CATEGORII, curata, masaDupaOra, necesarZi, sfatCentru, sfatPersonal, tintaMesei, totaluri } from '../public/calcul.js';
 const A = (categorie, grame, kcal100 = 100, p100 = 5, nume = categorie) => ({ nume, categorie, grame, min: grame, max: grame, kcal100, p100, g100: 0, l100: 0 });
 
 test('centru: piure puțin, carne multă', () => {

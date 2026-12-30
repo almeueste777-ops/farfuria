@@ -2,8 +2,8 @@
 // GEMINI_API_KEY=... node test/masoara.mjs [model]
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { priveste, MODELE } from '../ochi.js';
-import { totaluri } from '../calcul.js';
+import { priveste, MODELE } from '../public/ochi.js';
+import { totaluri } from '../public/calcul.js';
 const cheie = process.env.GEMINI_API_KEY; if (!cheie) { console.error('Lipsește GEMINI_API_KEY'); process.exit(1); }
 const model = process.argv[2] || MODELE[2], rez = [];
 // 14 deodată: atât încape în cota de 15 pe minut a modelelor ușoare, iar proba ține sub un minut
